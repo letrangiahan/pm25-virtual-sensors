@@ -1,16 +1,6 @@
 # Does an Air-Quality Model Work Where It Has Never Measured?
 
-Code, result files and web demo of a study on PM2.5 virtual sensors at unseen monitoring stations.
-
-**Web demo:** https://letrangiahan.github.io/pm25-virtual-sensors/
-
-## The question
-
-A virtual sensor estimates PM2.5 at a place without a monitor, from the readings of other stations and the weather. Such models are often tested at stations they were trained on. We hide one station at a time, remove it from the training targets **and** from every training input, and measure how well the models work there.
-
-- **Data:** 12 public hourly networks with 165 stations: Seoul, Slovenia, Beijing, Hyderabad, Delhi, Bengaluru, Ho Chi Minh City (HCMC), London, Hong Kong, Bogotá, Oslo and Portland.
-- **Nine learned models:** Ridge, LightGBM, MLP; the recurrent LSTM, BiLSTM, GRU; the graph networks GCN, GAT, GAT-24h.
-- **Five baselines without training:** network mean, network median, nearest station, inverse-distance weighting (IDW), ordinary kriging.
+Code and result files of a study on PM2.5 virtual sensors at unseen monitoring stations.
 
 ## Where to find what
 
@@ -20,7 +10,7 @@ A virtual sensor estimates PM2.5 at a place without a monitor, from the readings
 | [`DATA.md`](DATA.md) | Links to the datasets, licences, how stations were selected and cleaned |
 | [`code/`](code) | 1 data, 2 models, 3 analysis, 4 tables and figures, in the order of the work |
 | [`results/`](results) | One folder per experiment (list below) and the figures |
-| [`data/`](data) | HCMC file used by the demo; `stations/`: station lists with coordinates and data coverage |
+| [`data/`](data) | Ho Chi Minh City (HCMC) file used by the demo; `stations/`: station lists with coordinates and data coverage |
 | [`protocols/`](protocols) | Rules and predictions written down before the runs, with write times and SHA-256 hashes |
 
 | Results | Content |
@@ -36,10 +26,6 @@ A virtual sensor estimates PM2.5 at a place without a monitor, from the readings
 | `9_data_quality_and_shap/` | Frozen-sensor threshold of 12, 24 and 48 hours; SHAP case studies |
 
 [`results/README.md`](results/README.md) explains every file.
-
-## Web demo
-
-`index.html` opens in any browser without a server (only the map background needs an internet connection). The user hides one of the six stations in HCMC; Ridge is then retrained in the browser on the other five, with the same cleaning, features and strict protocol as `run_full.py --strict`. The hourly curves of LightGBM, MLP, LSTM, BiLSTM, GRU, GCN, GAT and GAT-24h for the hidden station are precomputed. The page also shows the results of the nine learned models in the twelve networks (165 stations).
 
 ## Check the numbers
 

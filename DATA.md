@@ -1,8 +1,8 @@
 # Datasets
 
-**Paper:** *Does an Air-Quality Model Work Where It Has Never Measured? Evaluating PM2.5 Virtual Sensors at Unseen Monitoring Stations*
+**Study:** *Does an Air-Quality Model Work Where It Has Never Measured? Evaluating PM2.5 Virtual Sensors at Unseen Monitoring Stations*
 
-The paper uses public hourly PM2.5 data from 165 stations in 12 monitoring networks. Click a dataset name below to open its original download page.
+The study uses public hourly PM2.5 data from 165 stations in 12 monitoring networks. Click a dataset name below to open its original download page.
 
 ## Quick links
 
@@ -82,5 +82,5 @@ The datasets of Beijing, Delhi, Ho Chi Minh City, Slovenia, Bengaluru and Hydera
 - OpenAQ (8–12): the licence varies by data provider, so the readings are not copied into this repository. OpenAQ was accessed on 29 December 2026 from https://registry.opendata.aws/openaq.
 - NOAA: open to the public, can be used as desired; NOAA asks for attribution.
 - The only raw data file in this repository is `data/Air Quality Ho Chi Minh City.csv` (dataset 4, CC BY 4.0), used by the demo.
-- Cleaning, train/test split and all experiments are described in the paper.
+- Cleaning, train/test split and the experiments are documented in the code and in `protocols/`.
 - Sources accessed in December 2026.

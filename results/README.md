@@ -13,10 +13,10 @@ All files use the strict protocol and hold the twelve networks (165 stations) un
 | `strict_rmse_per_station.csv` | RMSE of the baselines and tabular models per unseen station; input of the tests |
 | `baselines_all_per_station.csv` | The five baselines per station |
 | `tost_holm.csv`, `tost_holm_100k.csv` | Equivalence (±2 %) and difference tests of the tabular models, 63 comparisons, 5,000 and 100,000 resamples |
-| `pooled_tests_200k.csv` | Tabular and recurrent models as one family of 126 comparisons (50 of the 72 with the best baseline are worse) |
+| `pooled_tests_200k.csv` | Tabular and recurrent models as one family of 126 comparisons |
 | `network_correlations.csv` | Penalty against number of stations, correlation and spread of levels |
 | `mae_bias_per_station.csv` | RMSE, MAE and bias of all nine models and five baselines per station |
-| `mae_tests.csv` | The comparison repeated with MAE: 50 of 72 tabular and recurrent and 17 of 36 graph comparisons are worse, none better |
+| `mae_tests.csv` | The comparison with the best baseline repeated with MAE |
 
 ## 2_recurrent_models
 
@@ -68,4 +68,4 @@ All files use the strict protocol and hold the twelve networks (165 stations) un
 
 ## figures
 
-The figures of the paper, written by `code/4_tables_figures/`.
+Figures written by `code/4_tables_figures/`.

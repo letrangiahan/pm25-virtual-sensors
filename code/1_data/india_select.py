@@ -26,7 +26,7 @@ st = pd.read_csv(st_csv)[["StationId", "City"]]
 h = h.merge(st, on="StationId")
 h = h[h.City != "Delhi"].rename(columns={"StationId": "station"})
 h.loc[h["PM2.5"] < 0, "PM2.5"] = np.nan
-h = RF.P.regularize(h[["station", "t", "PM2.5", "City"]].drop_duplicates(["station", "t"]))
+h = RF.P.regularize(h[["station", "t", "PM2.5", "City"]].drop_duplicates(["station", "t"]), spikes=False)   # several cities at once; the rule is applied per city when the files are read
 h, masked = RF.mask_stuck(h, ["PM2.5"], L=24)
 
 n_tr = len(pd.date_range(T0, SPLIT, freq="h", inclusive="left"))

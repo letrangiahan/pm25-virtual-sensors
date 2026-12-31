@@ -41,9 +41,26 @@ Weather for networks 8–12 comes from [NOAA Global Hourly (ISD)](https://regist
 | 6–7 | `station_hour.csv`, `stations.csv` | PM2.5 of 12 stations (6 per city) selected with rules fixed before modelling |
 | 8–12 | OpenAQ daily files of the locations in `data/stations/openaq_station_coverage.csv`; NOAA yearly files of one weather station per city | PM2.5; temperature, dew point, sea-level pressure, wind speed and direction |
 
+## Cleaning of all networks
+
+1. **Isolated spikes:** a PM2.5 value above 500 µg/m³ is set to missing when the median of the other stations at that hour is below 50. One rule for all twelve networks, applied by `regularize` in `code/2_models/pilot.py`:
+
+| Network | Values removed | Training period | Test period |
+|---|---:|---:|---:|
+| Bengaluru (KA002, KA003, KA009) | 90 | 60 | 30 |
+| Beijing (Aotizhongxin, Nongzhanguan, Shunyi) | 4 | 4 | 0 |
+| Portland | 4 | 0 | 4 |
+| Hyderabad (TG005) | 1 | 0 | 1 |
+| Other eight networks | 0 | 0 | 0 |
+
+The values are listed in `data/stations/removed_spikes_*.csv`. The rule was written for Portland before any result there, and extended to the other networks on 30 December 2026, after an audit had found the same kind of values. The affected networks were then run again; [`protocols/SPIKE_RULE_PROTOCOL.md`](protocols/SPIKE_RULE_PROTOCOL.md) says what was already known at that time.
+
+2. **Frozen sensors:** a value that stays identical (to 0.1) for 24 or more observed hours is set to missing. In Seoul the instrument status codes of the dataset are used instead.
+3. **Negative values** are set to missing in Seoul, Bengaluru, Hyderabad and networks 8–12.
+
 ## Networks 8–12: selection and preparation
 
-The rules were fixed before any model was run on these networks. For Portland, one cleaning rule was added after the data were seen and before any baseline or model result (see below).
+The rules were fixed before any model was run on these networks. For Portland, one cleaning rule was added after the data were seen and before any baseline or model result (rule 1 above).
 
 | | London | Hong Kong | Bogotá | Oslo region | Portland |
 |---|---|---|---|---|---|
@@ -57,8 +74,7 @@ The rules were fixed before any model was run on these networks. For Portland, o
 - London: only borough-named sites (OpenAQ ids 225000 and above). The national-network sites were excluded because most of their OpenAQ values behave like running means, not hourly values. The operator is not named in the files.
 - Bogotá: the separate "Bogota" location (id 9628) is excluded.
 - Portland: chosen from eight US cities as the one with the most stations passing the coverage rule (17; New York had 15). Locations less than 100 m apart would count as one; there were none.
-- Portland: a value above 500 µg/m³ is set to missing when the median of the other stations at that hour is below 50. This removed four values (`data/stations/removed_spikes_Portland.csv`). Only two station-days of the test period are above 35 µg/m³.
-- Negative values are set to missing. A value that stays identical (to 0.1) for 24 or more observed hours is set to missing by the model code.
+- Portland: only two station-days of the test period are above 35 µg/m³.
 - Weather is one series per city, the observation nearest to the hour within 30 minutes. A column missing in more than half of the hours is dropped (pressure in Bogotá). Pressure is missing in 30 % of the hours in Hong Kong.
 - Oslo has few readings in October to December 2023, and its weather series ends one week before the test period does.
 - The OpenAQ files do not document the instruments.

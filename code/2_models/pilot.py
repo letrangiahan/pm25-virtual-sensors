@@ -56,15 +56,32 @@ def load_hcmc(path):
     return df, pol, met, split
 
 
-def regularize(df):
-    """Put every station on a complete hourly grid so that lags are true hour offsets."""
+def spike_mask(df, high=500.0, others_below=50.0):
+    """True for a PM2.5 value above `high` while the median of the other stations at the same hour is below `others_below`
+    (protocols/SPIKE_RULE_PROTOCOL.md). Hours without any other reading are never marked."""
+    bad = pd.Series(False, index=df.index)
+    if not (df["PM2.5"] > high).any():
+        return bad
+    w = df.pivot(index="t", columns="station", values="PM2.5")
+    for s in w.columns:
+        t = w.index[(w[s] > high) & (w.drop(columns=s).median(axis=1) < others_below)]
+        bad |= (df["station"] == s) & df["t"].isin(t)
+    return bad
+
+
+def regularize(df, spikes=True):
+    """Put every station on a complete hourly grid so that lags are true hour offsets, and set isolated impossible
+    PM2.5 readings to missing (spike_mask). spikes=False keeps them."""
     out = []
     for s, g in df.groupby("station"):
         g = g.drop_duplicates("t").set_index("t").sort_index()
         g = g.reindex(pd.date_range(g.index.min(), g.index.max(), freq="h"))
         g["station"] = s
         out.append(g.rename_axis("t").reset_index())
-    return pd.concat(out, ignore_index=True)
+    out = pd.concat(out, ignore_index=True)
+    if spikes:
+        out.loc[spike_mask(out), "PM2.5"] = np.nan
+    return out
 
 
 def calendar(df):

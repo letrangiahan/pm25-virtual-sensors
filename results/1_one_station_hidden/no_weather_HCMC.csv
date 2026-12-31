@@ -1,0 +1,25 @@
+inputs,model,station,rmse_seen,rmse_unseen,penalty_pct
+with weather,LightGBM,S1,10.6496,10.7176,0.6388
+with weather,LightGBM,S2,6.8921,7.0609,2.449
+with weather,LightGBM,S3,13.5221,14.4657,6.9778
+with weather,LightGBM,S4,9.9535,18.9904,90.7909
+with weather,LightGBM,S5,16.8897,18.5095,9.5904
+with weather,LightGBM,S6,7.9235,7.7237,-2.5218
+with weather,Ridge,S1,10.2579,10.2808,0.2239
+with weather,Ridge,S2,6.3823,6.5881,3.2248
+with weather,Ridge,S3,13.1278,13.2929,1.2575
+with weather,Ridge,S4,12.0078,11.8685,-1.16
+with weather,Ridge,S5,12.7906,13.5274,5.7602
+with weather,Ridge,S6,7.4553,7.7452,3.8895
+without weather,LightGBM,S1,10.0318,10.089,0.5697
+without weather,LightGBM,S2,6.821,7.1629,5.0123
+without weather,LightGBM,S3,13.6545,14.3692,5.2341
+without weather,LightGBM,S4,12.1779,12.5912,3.3943
+without weather,LightGBM,S5,12.6283,12.7347,0.8425
+without weather,LightGBM,S6,7.8285,7.8236,-0.0631
+without weather,Ridge,S1,10.271,10.3028,0.3097
+without weather,Ridge,S2,6.3847,6.5724,2.9399
+without weather,Ridge,S3,13.1283,13.2834,1.1807
+without weather,Ridge,S4,12.0048,11.9475,-0.4773
+without weather,Ridge,S5,12.8293,13.4593,4.9101
+without weather,Ridge,S6,7.4507,7.7519,4.043

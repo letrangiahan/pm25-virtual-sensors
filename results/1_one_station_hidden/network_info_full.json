@@ -19,9 +19,9 @@
    "wd_sin": 598,
    "wd_cos": 1877
   },
-  "mean_pairwise_corr": 0.8859651535106098,
+  "mean_pairwise_corr": 0.8864628822618023,
   "min_pairwise_corr": 0.7776674668212507,
-  "cv_station_means": 0.08603239684717828,
+  "cv_station_means": 0.08600775177816747,
   "pm25_station_mean_min": 65.989496864518,
   "pm25_station_mean_max": 86.29382020832726,
   "features": [
@@ -43,7 +43,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 4
  },
  "Seoul": {
   "city": "Seoul",
@@ -69,7 +70,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Seoul_raw": {
   "city": "Seoul",
@@ -95,7 +97,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Delhi": {
   "city": "Delhi",
@@ -144,7 +147,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Delhi_raw": {
   "city": "Delhi",
@@ -177,7 +181,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "HCMC": {
   "city": "HCMC",
@@ -214,7 +219,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "HCMC_raw": {
   "city": "HCMC",
@@ -242,7 +248,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "HCMC_noLockdown": {
   "city": "HCMC",
@@ -279,7 +286,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Slovenia": {
   "city": "Slovenia",
@@ -317,7 +325,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Slovenia_raw": {
   "city": "Slovenia",
@@ -348,7 +357,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 0
  },
  "Bengaluru": {
   "city": "Bengaluru",
@@ -357,11 +367,11 @@
   "end": "2019-12-31 23:00:00",
   "split": "2019-07-01 00:00:00",
   "masked_values": {},
-  "mean_pairwise_corr": 0.3403353132819976,
-  "min_pairwise_corr": 0.0969596921803925,
-  "cv_station_means": 0.13050897311862555,
+  "mean_pairwise_corr": 0.46306950476491365,
+  "min_pairwise_corr": 0.24798439210867812,
+  "cv_station_means": 0.12185348807845907,
   "pm25_station_mean_min": 27.444391920928233,
-  "pm25_station_mean_max": 40.52439903689724,
+  "pm25_station_mean_max": 39.46788022937574,
   "features": [
    "net_mean",
    "net_median",
@@ -374,7 +384,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 90
  },
  "Hyderabad": {
   "city": "Hyderabad",
@@ -383,9 +394,9 @@
   "end": "2019-12-31 23:00:00",
   "split": "2019-07-01 00:00:00",
   "masked_values": {},
-  "mean_pairwise_corr": 0.8170481303024263,
-  "min_pairwise_corr": 0.7309994963711325,
-  "cv_station_means": 0.12086466751645968,
+  "mean_pairwise_corr": 0.81969524943816,
+  "min_pairwise_corr": 0.7378978245467762,
+  "cv_station_means": 0.12073384457876021,
   "pm25_station_mean_min": 35.94021277885548,
   "pm25_station_mean_max": 48.748925501432666,
   "features": [
@@ -400,7 +411,8 @@
    "m_sin",
    "m_cos",
    "dow"
-  ]
+  ],
+  "spikes_removed": 1
  },
  "London": {
   "city": "London",
@@ -422,7 +434,8 @@
   "min_pairwise_corr": 0.6164882094679586,
   "cv_station_means": 0.1160613357499358,
   "pm25_station_mean_min": 7.469454326640837,
-  "pm25_station_mean_max": 11.358727723356544
+  "pm25_station_mean_max": 11.358727723356544,
+  "spikes_removed": 0
  },
  "HongKong": {
   "city": "HongKong",
@@ -444,7 +457,8 @@
   "min_pairwise_corr": 0.7059525285602222,
   "cv_station_means": 0.17726183980307147,
   "pm25_station_mean_min": 12.72438259506076,
-  "pm25_station_mean_max": 23.943550536133493
+  "pm25_station_mean_max": 23.943550536133493,
+  "spikes_removed": 0
  },
  "Bogota": {
   "city": "Bogota",
@@ -465,7 +479,8 @@
   "min_pairwise_corr": 0.37968041070422154,
   "cv_station_means": 0.3423261961983972,
   "pm25_station_mean_min": 10.35589341492956,
-  "pm25_station_mean_max": 32.973980451634645
+  "pm25_station_mean_max": 32.973980451634645,
+  "spikes_removed": 0
  },
  "Oslo": {
   "city": "Oslo",
@@ -487,7 +502,8 @@
   "min_pairwise_corr": 0.42260757966168305,
   "cv_station_means": 0.12959613261718517,
   "pm25_station_mean_min": 6.690655816349055,
-  "pm25_station_mean_max": 9.592201122890222
+  "pm25_station_mean_max": 9.592201122890222,
+  "spikes_removed": 0
  },
  "Portland": {
   "city": "Portland",
@@ -509,6 +525,7 @@
   "min_pairwise_corr": 0.39113627655182936,
   "cv_station_means": 0.1534673557866106,
   "pm25_station_mean_min": 3.9221692561205272,
-  "pm25_station_mean_max": 6.268297353760446
+  "pm25_station_mean_max": 6.268297353760446,
+  "spikes_removed": 4
  }
 }

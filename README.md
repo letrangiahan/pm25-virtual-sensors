@@ -37,6 +37,8 @@ python code/4_tables_figures/paper_tables.py out                 # LaTeX tables,
 python code/3_analysis/tost_tabular.py 5000 out/tost.csv         # = tost_holm.csv
 python code/3_analysis/pooled_tests.py out/pooled.csv            # = pooled_tests_200k.csv
 python code/3_analysis/mae_tests.py out/mae.csv                  # = mae_tests.csv
+python code/3_analysis/sign_flip_tests.py out/sign_flip.csv     # = sign_flip_tests.csv
+python code/2_models/no_weather_hcmc.py out/no_weather.csv      # = no_weather_HCMC.csv
 python code/3_analysis/network_correlations.py out               # = network_correlations.csv
 python code/3_analysis/subsample_no_count_summary.py
 python code/3_analysis/ablation_summary.py results/8_without_station_count_input/ablation_runs.csv out/ablation
@@ -97,6 +99,8 @@ python code/4_tables_figures/paper_figures.py $AIR_DATA/seoul2/Measurement_stati
 - **Not included:** raw data other than the HCMC file, because the licences of the OpenAQ providers differ and the other datasets are available at their sources; and the hourly predictions, because of their size. The scripts write them again.
 - **Group and cluster hiding** was run for Ridge and LightGBM only.
 - **Bootstrap intervals** depend on the order of networks and stations, so a rerun can move them slightly.
-- **Graph networks:** `gnn.py` is a faster rewrite made during the runs. HCMC, Delhi, Bengaluru, Hyderabad, Oslo and ten parts of Bogotá were computed with the first version, which gives identical GCN predictions and GAT predictions that differ only by rounding.
+- **Graph networks:** `gnn.py` is a faster rewrite made during the runs. HCMC, Delhi, Oslo and ten parts of Bogotá were computed with the first version, which gives identical GCN predictions and GAT predictions that differ only by rounding.
+- **Checks added after all results were known:** `sign_flip_tests.py`, `no_weather_hcmc.py` and `score_on_valid_readings.py`.
+- **Cleaning:** the rule for isolated spikes was extended from Portland to all networks after a first round of results, and the affected networks were run again ([DATA.md](DATA.md)).
 - **Protocols:** the selection rules of the Indian and OpenAQ networks were fixed before any model was run on them. The predictions written down for the Indian cities were made under an earlier, non-strict version of the protocol. The dated protocols of Oslo and Hong Kong are not included here; their rules are in [DATA.md](DATA.md).
 - **Licence:** the code is under the MIT licence; each dataset keeps the licence of its source.

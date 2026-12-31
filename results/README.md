@@ -17,6 +17,8 @@ All files use the strict protocol and hold the twelve networks (165 stations) un
 | `network_correlations.csv` | Penalty against number of stations, correlation and spread of levels |
 | `mae_bias_per_station.csv` | RMSE, MAE and bias of all nine models and five baselines per station |
 | `mae_tests.csv` | The comparison with the best baseline repeated with MAE |
+| `sign_flip_tests.csv` | Post-hoc check: sign-flip test instead of the station bootstrap, for all nine learned models |
+| `no_weather_HCMC.csv` | Post-hoc check: Ridge and LightGBM in Ho Chi Minh City with and without the weather inputs, mean of three seeds |
 
 ## 2_recurrent_models
 
@@ -64,6 +66,7 @@ All files use the strict protocol and hold the twelve networks (165 stations) un
 | File | Content |
 |---|---|
 | `stuck_sensitivity.csv`, `stuck_counts.csv` | Values counted as frozen after 12, 24 or 48 identical hours, and the effect on the results |
+| `seoul_flagged_scoring.csv` | Seoul with flagged readings kept: Ridge, network mean and median scored on all test readings and on normal-status readings only |
 | `shap_cases.csv` | SHAP values at five stations where the models fail |
 
 ## figures

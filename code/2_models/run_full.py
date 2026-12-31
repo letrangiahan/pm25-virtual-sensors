@@ -253,7 +253,7 @@ def main():
             yield "Seoul", "Seoul", P.regularize(df), pol, met, split, False
         if want("Seoul_raw"):
             df, pol, met, split = P4.load_seoul_raw(a.seoul_info, a.seoul_stations, clean=False)
-            yield "Seoul", "Seoul_raw", P.regularize(df), pol, met, split, False
+            yield "Seoul", "Seoul_raw", P.regularize(df, spikes=False), pol, met, split, False
         if want("Delhi", "Delhi_raw"):
             df, pol, met, split = P4.load_delhi(a.delhi)
             df = P.regularize(df)

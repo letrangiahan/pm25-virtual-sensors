@@ -14,11 +14,13 @@ The study uses public hourly PM2.5 data from 165 stations in 12 monitoring netwo
 | 4 | Ho Chi Minh City, Vietnam | 6 | 2021–2022 | [Mendeley: The HealthyAir Dataset](https://doi.org/10.17632/pk6tzrjks8.1) | [10.17632/pk6tzrjks8.1](https://doi.org/10.17632/pk6tzrjks8.1) |
 | 5 | Slovenia | 21 | 2024–2025 | [Mendeley: Air quality dataset (Vrbančič), V2](https://data.mendeley.com/datasets/p86hnykz3d) | [10.17632/p86hnykz3d.2](https://doi.org/10.17632/p86hnykz3d.2) |
 | 6–7 | Bengaluru and Hyderabad, India | 6 + 6 | 2018–2019 | [Kaggle: Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) | – |
-| 8 | London, UK | 20 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), borough-named sites | – |
-| 9 | Hong Kong | 18 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/) | – |
-| 10 | Bogotá, Colombia | 15 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), city network [RMCAB](https://ambientebogota.gov.co/estaciones-rmcab) | – |
-| 11 | Oslo region, Norway | 13 | 09/2023–08/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/) | – |
-| 12 | Portland, USA | 17 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/) | – |
+| 8 | London, UK | 20 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), [sample file](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=225705/year=2025/month=01/location-225705-20250115.csv.gz), borough-named sites | – |
+| 9 | Hong Kong | 18 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), [sample file](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=233335/year=2025/month=01/location-233335-20250115.csv.gz) | – |
+| 10 | Bogotá, Colombia | 15 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), [sample file](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=10490/year=2025/month=01/location-10490-20250115.csv.gz), city network [RMCAB](https://ambientebogota.gov.co/estaciones-rmcab) | – |
+| 11 | Oslo region, Norway | 13 | 09/2023–08/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), [sample file](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=10495/year=2025/month=01/location-10495-20250115.csv.gz) | – |
+| 12 | Portland, USA | 17 | 07/2023–06/2025 | [OpenAQ archive](https://registry.opendata.aws/openaq/), [sample file](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=1064/year=2025/month=01/location-1064-20250115.csv.gz) | – |
+
+The OpenAQ page only describes the archive; the readings are one small file per station and day. Each *sample file* above is one station on 15 January 2025 (`.csv.gz`: unzip it to get a CSV with hourly `pm25` rows). For another station or day, change the location id (listed in [`openaq_station_coverage.csv`](data/stations/openaq_station_coverage.csv), without the letter L) and the date in the address.
 
 Weather for networks 8–12 comes from [NOAA Global Hourly (ISD)](https://registry.opendata.aws/noaa-isd).
 
